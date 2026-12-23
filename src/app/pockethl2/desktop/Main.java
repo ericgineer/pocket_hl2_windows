@@ -14,7 +14,7 @@ import javax.swing.*;
 
 /** Owns the window, the radio engine and the saved settings. */
 public final class Main implements Engine.Host {
-    static final String VERSION = "1.0";
+    static final String VERSION = "1.0.1";
 
     final Engine engine; final Net net = new Net(); final DesktopUi ui; final JFrame win = new JFrame("Pocket HL2");
     volatile String speaker = "", microphone = "", address = ""; volatile boolean wifi, testing; volatile double micDb = -90;
@@ -23,6 +23,7 @@ public final class Main implements Engine.Host {
     private final Properties prefs = new Properties(); private final Path dir, file; private Sim sim; private boolean awake; private int scans; private Rectangle normal; private boolean full;
 
     public static void main(String[] a) {
+        System.setProperty("java.net.preferIPv4Stack", "true"); // the radio speaks only IPv4; must be set before any networking
         Path dir = folder();
         Thread.setDefaultUncaughtExceptionHandler((t, x) -> log(dir, t, x));
         EventQueue.invokeLater(() -> new Main(dir, Arrays.asList(a)));

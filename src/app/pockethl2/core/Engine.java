@@ -153,7 +153,7 @@ public final class Engine {
                 }
                 dp.setLength(in.length);
                 try { sock.receive(dp); } catch (SocketTimeoutException e) { continue; }
-                if (!dp.getAddress().equals(addr)) continue;
+                if (!from(dp.getAddress())) continue;
                 if (chain != rx) { chain = rx; p = pool; q = toDsp; cur = null; fill = 0; expect = -1; }
                 int n = Protocol.parse(in, dp.getLength(), status, sr, si, 0);
                 if (n == 0) continue;
@@ -187,6 +187,11 @@ public final class Engine {
                 try { Thread.sleep(200); } catch (InterruptedException ie) { break; }
             }
         }
+    }
+
+    /** Compares raw addresses when needed: Windows can report an IPv4 sender in IPv6 form, with a scope. */
+    private boolean from(InetAddress a) throws java.net.UnknownHostException {
+        return a.equals(addr) || a instanceof java.net.Inet6Address && InetAddress.getByAddress(a.getAddress()).equals(addr);
     }
 
     private void send(byte[] b) throws java.io.IOException { sock.send(new DatagramPacket(b, b.length, addr, Protocol.PORT)); }

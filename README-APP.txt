@@ -1,4 +1,4 @@
-POCKET HL2 FOR WINDOWS 1.0
+POCKET HL2 FOR WINDOWS 1.0.1
 
 Connecting
   Through a router: cable the radio to the router. The PC can use a cable or Wi-Fi on the same router.

@@ -11,6 +11,9 @@ final class Net {
     /** Which of this PC's addresses each radio answered on. */
     private final Map<String, InetAddress> route = new ConcurrentHashMap<>();
 
+    /** Undoes the IPv6 form, with a scope, in which Windows can report an IPv4 address on a direct cable. */
+    static InetAddress plain(InetAddress a) { try { return InetAddress.getByAddress(a.getAddress()); } catch (UnknownHostException e) { return a; } }
+
     private static boolean wifi(NetworkInterface n) {
         String s = (n.getName() + " " + n.getDisplayName()).toLowerCase(Locale.ROOT);
         return s.startsWith("wl") || s.contains("wireless") || s.contains("wi-fi") || s.contains("wifi") || s.contains("802.11") || s.contains("wlan");
@@ -89,7 +92,7 @@ final class Net {
                 try { s.receive(d); } catch (SocketTimeoutException e) { continue; }
                 Protocol.Found f = Protocol.parseDiscovery(b, d.getLength());
                 if (f == null) continue;
-                f.ip = d.getAddress().getHostAddress();
+                f.ip = plain(d.getAddress()).getHostAddress();
                 synchronized (hit) {
                     if (rank.getOrDefault(f.mac, 999) < order) continue; // already found over a better connection
                     rank.put(f.mac, order); hit.put(f.mac, f); route.put(f.ip, p.a.getAddress());

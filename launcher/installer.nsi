@@ -18,10 +18,10 @@ SetCompressor /SOLID lzma
 !insertmacro MUI_UNPAGE_CONFIRM
 !insertmacro MUI_UNPAGE_INSTFILES
 !insertmacro MUI_LANGUAGE "English"
-VIProductVersion "1.0.0.0"
+VIProductVersion "1.0.1.0"
 VIAddVersionKey "ProductName" "Pocket HL2"
 VIAddVersionKey "FileDescription" "Pocket HL2 setup"
-VIAddVersionKey "FileVersion" "1.0"
+VIAddVersionKey "FileVersion" "1.0.1"
 VIAddVersionKey "LegalCopyright" "GPL-3.0-or-later"
 !define UN "Software\Microsoft\Windows\CurrentVersion\Uninstall\PocketHL2"
 
@@ -43,7 +43,7 @@ Section "Pocket HL2" Main
   WriteUninstaller "$INSTDIR\Uninstall.exe"
   CreateShortcut "$SMPROGRAMS\Pocket HL2.lnk" "$INSTDIR\PocketHL2.exe"
   WriteRegStr HKCU "${UN}" "DisplayName" "Pocket HL2"
-  WriteRegStr HKCU "${UN}" "DisplayVersion" "1.0"
+  WriteRegStr HKCU "${UN}" "DisplayVersion" "1.0.1"
   WriteRegStr HKCU "${UN}" "DisplayIcon" "$INSTDIR\PocketHL2.exe"
   WriteRegStr HKCU "${UN}" "UninstallString" '"$INSTDIR\Uninstall.exe"'
   WriteRegStr HKCU "${UN}" "InstallLocation" "$INSTDIR"

@@ -11,4 +11,4 @@ x86_64-w64-mingw32-gcc -O2 -Wall -Wno-unused-parameter -mwindows -static -I "$RU
 x86_64-w64-mingw32-strip $A/PocketHL2.exe
 cp -r "$RUNTIME" $A/runtime; rm -rf $A/runtime/include; find $A/runtime \( -name '*.lib' -o -name '*.exe' -o -name '*.pdb' \) -delete
 cp build/PocketHL2.jar $A/; sed 's/$/\r/' README-APP.txt > $A/README.txt; sed 's/$/\r/' COPYING > $A/COPYING.txt
-makensis -V2 -DAPP=../$A -DOUT=../build/PocketHL2-Setup-1.0.exe launcher/installer.nsi
+makensis -V2 -DAPP=../$A -DOUT=../build/PocketHL2-Setup-1.0.1.exe launcher/installer.nsi

@@ -19,8 +19,9 @@ static DWORD WINAPI run(LPVOID arg) {
     HMODULE jvm = LoadLibraryExW(L"runtime\\bin\\server\\jvm.dll", NULL, LOAD_WITH_ALTERED_SEARCH_PATH);
     Create create = jvm ? (Create) (void *) GetProcAddress(jvm, "JNI_CreateJavaVM") : NULL;
     if (!create) { fail(L"The runtime folder is missing or damaged. Install Pocket HL2 again."); return 1; }
-    JavaVMOption o[8]; int n = 0; memset(o, 0, sizeof o);
+    JavaVMOption o[10]; int n = 0; memset(o, 0, sizeof o);
     o[n++].optionString = "-Djava.class.path=PocketHL2.jar";
+    o[n++].optionString = "-Djava.net.preferIPv4Stack=true"; /* the radio speaks only IPv4 */
     o[n++].optionString = "-Xmx512m";
     o[n++].optionString = "-Xms96m";
     o[n++].optionString = "-XX:MaxGCPauseMillis=10";
